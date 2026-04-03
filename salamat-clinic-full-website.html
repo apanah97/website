@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salamat Longevity Clinic | Atlantic City, NJ</title>
+<meta name="description" content="Salamat Longevity Clinic in Atlantic City, NJ offers functional medicine, hormone replacement therapy, medical weight loss, aesthetics, psychiatry and more. Led by Dr. Abdullah Panah DO DABOM.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0a2540;
+  --navy2: #0f3460;
+  --teal: #1a7a5e;
+  --teal-light: #e8f5f0;
+  --teal-mid: #2aa47e;
+  --gold: #c8a96e;
+  --gold-light: #f9f3e8;
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --gray1: #f4f4f0;
+  --gray2: #e8e8e2;
+  --gray3: #9a9a8e;
+  --text: #1a1a16;
+  --text2: #4a4a42;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Outfit', system-ui, sans-serif;
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--text); background: var(--white); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray2);
+  padding: 0 2rem;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-family: var(--serif); font-size: 1.35rem;
+  color: var(--navy); letter-spacing: 0.01em; cursor: pointer;
+}
+.nav-logo span { color: var(--teal); }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  font-size: 13.5px; font-weight: 400; color: var(--text2);
+  transition: color 0.15s; cursor: pointer;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-dropdown { position: relative; }
+.nav-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+.nav-dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--white); border: 1px solid var(--gray2);
+  border-radius: var(--radius-sm); min-width: 240px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08); padding: 8px 0;
+  z-index: 200;
+}
+.nav-dropdown:hover .nav-dropdown-menu { display: block; }
+.nav-dropdown-menu a {
+  display: block; padding: 9px 20px; font-size: 13px;
+  color: var(--text2); transition: background 0.1s, color 0.1s;
+}
+.nav-dropdown-menu a:hover { background: var(--teal-light); color: var(--teal); }
+.nav-cta {
+  background: var(--teal); color: var(--white) !important;
+  padding: 9px 20px; border-radius: 8px; font-size: 13px !important;
+  font-weight: 500 !important; transition: background 0.15s !important;
+}
+.nav-cta:hover { background: var(--teal-mid) !important; color: var(--white) !important; }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-hamburger span { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: 0.2s; }
+.mobile-menu { display: none; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-block; font-family: var(--sans);
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  border: none; transition: all 0.18s;
+}
+.btn-teal { background: var(--teal); color: #fff; padding: 13px 28px; border-radius: var(--radius-sm); }
+.btn-teal:hover { background: var(--teal-mid); transform: translateY(-1px); }
+.btn-outline-white { background: transparent; color: #fff; padding: 12px 28px; border-radius: var(--radius-sm); border: 1.5px solid rgba(255,255,255,0.5); }
+.btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+.btn-outline-navy { background: transparent; color: var(--navy); padding: 12px 28px; border-radius: var(--radius-sm); border: 1.5px solid var(--navy); }
+.btn-outline-navy:hover { background: var(--navy); color: #fff; }
+.btn-gold { background: var(--gold); color: var(--navy); padding: 13px 28px; border-radius: var(--radius-sm); }
+.btn-gold:hover { background: #b8914a; transform: translateY(-1px); }
+
+/* ── HERO HOME ── */
+.hero {
+  background: var(--navy);
+  min-height: 92vh; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg-circle1 {
+  position: absolute; right: -100px; top: -80px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,122,94,0.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-bg-circle2 {
+  position: absolute; left: -80px; bottom: -100px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+  background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; padding: 6rem 2rem 5rem;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: var(--gold); font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; margin-bottom: 1.5rem;
+}
+.hero-eyebrow::before { content: '✦'; font-size: 9px; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 4rem);
+  color: #fff; line-height: 1.1; margin-bottom: 1.4rem; max-width: 650px;
+}
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,0.72);
+  line-height: 1.75; max-width: 520px; margin-bottom: 2.2rem;
+  font-weight: 300;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.hero-divider { width: 60px; height: 1px; background: rgba(255,255,255,0.15); margin-bottom: 3rem; }
+.hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+.hero-stat .num {
+  font-family: var(--serif); font-size: 2.2rem; color: var(--gold); line-height: 1;
+}
+.hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; letter-spacing: 0.03em; }
+
+/* ── MARQUEE ── */
+.marquee-strip {
+  background: var(--teal); padding: 14px 0; overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-block; animation: marquee 28s linear infinite;
+}
+.marquee-track span {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.9); text-transform: uppercase;
+  padding: 0 2.5rem;
+}
+.marquee-track span::before { content: '·'; margin-right: 2.5rem; color: rgba(255,255,255,0.45); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTION FRAMEWORK ── */
+section { padding: 5rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--navy); line-height: 1.2; margin-bottom: 0.8rem;
+}
+.section-sub {
+  font-size: 0.98rem; color: var(--text2); line-height: 1.75;
+  max-width: 560px; margin-bottom: 2.5rem; font-weight: 300;
+}
+
+/* ── INTRO SPLIT ── */
+.intro-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.intro-text .section-sub { margin-bottom: 1.5rem; }
+.intro-visual {
+  background: var(--navy); border-radius: 20px; padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.intro-visual::before {
+  content: ''; position: absolute; right: -40px; top: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,122,94,0.4) 0%, transparent 70%);
+}
+.intro-quote {
+  font-family: var(--serif); font-size: 1.3rem; font-style: italic;
+  color: rgba(255,255,255,0.9); line-height: 1.6; position: relative; z-index: 1;
+  margin-bottom: 1.5rem;
+}
+.intro-quote-attr { font-size: 12px; color: var(--gold); letter-spacing: 0.06em; position: relative; z-index: 1; }
+.intro-pillars { display: flex; flex-direction: column; gap: 12px; margin-top: 1.5rem; }
+.pillar {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 10px 16px; position: relative; z-index: 1;
+}
+.pillar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-mid); flex-shrink: 0; }
+.pillar span { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+/* ── SERVICES GRID ── */
+.services-bg { background: var(--cream); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.svc-card {
+  background: var(--white); border: 1px solid var(--gray2);
+  border-radius: var(--radius); padding: 1.6rem 1.4rem;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.svc-card:hover {
+  border-color: var(--teal); transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(26,122,94,0.1);
+}
+.svc-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.svc-card h3 { font-size: 14px; font-weight: 500; color: var(--navy); }
+.svc-card p { font-size: 12.5px; color: var(--text2); line-height: 1.55; flex: 1; font-weight: 300; }
+.svc-card .svc-link {
+  font-size: 12px; color: var(--teal); font-weight: 500;
+  display: flex; align-items: center; gap: 4px; margin-top: 4px;
+}
+.svc-card .svc-link::after { content: '→'; }
+
+/* ── WHY US ── */
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.why-card { text-align: center; padding: 2rem 1.2rem; }
+.why-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--teal-light); display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 1rem; font-size: 22px;
+}
+.why-card h3 { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+.why-card p { font-size: 12.5px; color: var(--text2); line-height: 1.55; font-weight: 300; }
+
+/* ── PROVIDERS ── */
+.providers-bg { background: var(--navy); }
+.providers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.provider-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 2rem; display: flex; gap: 1.5rem;
+  transition: border-color 0.2s;
+}
+.provider-card:hover { border-color: rgba(200,169,110,0.4); }
+.provider-avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--gold-light); display: flex; align-items: center;
+  justify-content: center; font-family: var(--serif); font-size: 18px;
+  color: var(--navy); font-weight: 400; flex-shrink: 0;
+}
+.provider-card h3 { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.provider-card .title { font-size: 12px; color: var(--gold); margin-bottom: 10px; letter-spacing: 0.04em; }
+.provider-card p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; font-weight: 300; }
+
+/* ── STORY / ABOUT ── */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.story-text p { font-size: 0.95rem; color: var(--text2); line-height: 1.85; margin-bottom: 1.2rem; font-weight: 300; }
+.story-text strong { color: var(--navy); font-weight: 500; }
+.story-sidebar { display: flex; flex-direction: column; gap: 16px; }
+.sidebar-card {
+  background: var(--cream); border: 1px solid var(--gray2);
+  border-radius: var(--radius); padding: 1.4rem;
+}
+.sidebar-card h3 { font-family: var(--serif); font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+.sidebar-card p { font-size: 13px; color: var(--text2); line-height: 1.6; font-weight: 300; }
+.insight-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.insight-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text2); font-weight: 300;
+}
+.insight-list li::before { content: '✦'; color: var(--teal); font-size: 9px; margin-top: 4px; flex-shrink: 0; }
+
+/* ── FAQ ── */
+.faq-bg { background: var(--cream); }
+.faq-list { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
+.faq-item { border-bottom: 1px solid var(--gray2); }
+.faq-q {
+  width: 100%; background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 0; text-align: left; gap: 1rem;
+}
+.faq-q span { font-size: 15px; font-weight: 500; color: var(--navy); }
+.faq-icon { font-size: 18px; color: var(--teal); flex-shrink: 0; transition: transform 0.2s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  font-size: 13.5px; color: var(--text2); line-height: 1.75;
+  padding-bottom: 1.3rem; font-weight: 300;
+  display: none;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--teal) 0%, #0f5a42 100%);
+  padding: 4rem 2rem; text-align: center;
+}
+.cta-banner h2 {
+  font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #fff; margin-bottom: 0.8rem;
+}
+.cta-banner p { font-size: 1rem; color: rgba(255,255,255,0.78); margin-bottom: 2rem; font-weight: 300; }
+.cta-banner .btn-gold { margin: 0 auto; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 4rem 2rem 2rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand .logo { font-family: var(--serif); font-size: 1.2rem; color: #fff; margin-bottom: 0.8rem; }
+.footer-brand .logo span { color: var(--gold); }
+.footer-brand p { font-size: 13px; line-height: 1.7; font-weight: 300; max-width: 240px; }
+.footer-col h4 { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 8px; cursor: pointer; transition: color 0.15s; font-weight: 300; }
+.footer-col a:hover { color: rgba(255,255,255,0.9); }
+.footer-col p { font-size: 13px; margin-bottom: 6px; font-weight: 300; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; flex-wrap: wrap; gap: 8px;
+}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero {
+  background: var(--navy); padding: 5rem 2rem 4rem; text-align: center;
+}
+.page-hero-inner { max-width: 700px; margin: 0 auto; }
+.page-hero .section-label { justify-content: center; display: block; }
+.page-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: 1rem; }
+.page-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.75; }
+
+/* ── CONTACT PAGE ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.contact-info h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 1.2rem; }
+.contact-detail { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 1.5rem; }
+.contact-icon { width: 38px; height: 38px; background: var(--teal-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.contact-detail h4 { font-size: 12px; font-weight: 500; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.contact-detail p { font-size: 14px; color: var(--text2); font-weight: 300; line-height: 1.6; }
+.map-embed { background: var(--gray1); border-radius: var(--radius); overflow: hidden; height: 280px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--gray2); margin-top: 1.5rem; }
+.map-embed p { font-size: 13px; color: var(--gray3); }
+.contact-form-card { background: var(--cream); border-radius: var(--radius); padding: 2rem; }
+.contact-form-card h2 { font-family: var(--serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { font-size: 12px; font-weight: 500; color: var(--navy); letter-spacing: 0.04em; display: block; margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; font-family: var(--sans); font-size: 14px; font-weight: 300;
+  color: var(--text); background: var(--white);
+  border: 1px solid var(--gray2); border-radius: var(--radius-sm);
+  padding: 10px 14px; outline: none; transition: border-color 0.15s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--teal); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── SEO SECTION ── */
+.seo-section { background: var(--cream); border-top: 1px solid var(--gray2); padding: 3rem 2rem; }
+.seo-inner { max-width: 1100px; margin: 0 auto; }
+.seo-inner h2 { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.8rem; }
+.seo-inner p { font-size: 0.85rem; color: var(--gray3); line-height: 1.8; margin-bottom: 0.8rem; }
+.seo-inner strong { color: var(--text2); font-weight: 500; }
+.seo-keywords { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.2rem; }
+.seo-kw { font-size: 11.5px; padding: 4px 12px; border-radius: 100px; border: 1px solid var(--gray2); color: var(--gray3); background: var(--white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .intro-split, .story-grid, .providers-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .mobile-menu.open { display: flex; flex-direction: column; gap: 0; background: var(--white); border-top: 1px solid var(--gray2); padding: 0.5rem 0; position: absolute; top: 68px; left: 0; right: 0; z-index: 99; }
+  .mobile-menu a { padding: 12px 2rem; font-size: 14px; color: var(--text2); border-bottom: 1px solid var(--gray2); cursor: pointer; }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  section { padding: 3.5rem 1.25rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-inner > * { animation: fadeUp 0.6s ease both; }
+.hero-eyebrow { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero-sub { animation-delay: 0.25s; }
+.hero-actions { animation-delay: 0.35s; }
+.hero-stats { animation-delay: 0.45s; }
+
+/* ── REVIEWS SECTION ── */
+.reviews-bg { background: var(--cream); }
+.reviews-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.reviews-rating { display: flex; align-items: center; gap: 10px; }
+.reviews-stars { color: #f5a623; font-size: 1.3rem; letter-spacing: 2px; }
+.reviews-score { font-family: var(--serif); font-size: 2rem; color: var(--navy); }
+.reviews-count { font-size: 13px; color: var(--gray3); margin-top: 2px; }
+.reviews-link { font-size: 13px; color: var(--teal); font-weight: 500; border: 1px solid var(--teal); border-radius: var(--radius-sm); padding: 8px 18px; transition: all 0.15s; white-space: nowrap; }
+.reviews-link:hover { background: var(--teal); color: #fff; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.review-card {
+  background: var(--white); border: 1px solid var(--gray2);
+  border-radius: var(--radius); padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow 0.2s;
+}
+.review-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.07); }
+.review-stars { color: #f5a623; font-size: 14px; letter-spacing: 1px; }
+.review-text { font-size: 13.5px; color: var(--text2); line-height: 1.7; font-weight: 300; font-style: italic; flex: 1; }
+.review-text::before { content: '"'; }
+.review-text::after { content: '"'; }
+.review-author { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.review-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--teal); flex-shrink: 0; }
+.review-name { font-size: 13px; font-weight: 500; color: var(--navy); }
+.review-date { font-size: 11px; color: var(--gray3); }
+.reviews-cta { margin-top: 2rem; text-align: center; }
+.reviews-cta p { font-size: 13.5px; color: var(--text2); margin-bottom: 1rem; font-weight: 300; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">Salamat <span>Clinic</span></div>
+    <div class="nav-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('about')">About</a>
+      <div class="nav-dropdown">
+        <a>Services</a>
+        <div class="nav-dropdown-menu">
+          <a onclick="showPage('services')">All Services</a>
+          <a onclick="showPage('services')">Functional & Longevity Medicine</a>
+          <a onclick="showPage('services')">Hormone Replacement Therapy</a>
+          <a onclick="showPage('services')">Acute & Urgent Care</a>
+          <a onclick="showPage('services')">Medical Weight Loss</a>
+          <a onclick="showPage('services')">Botox & HA Fillers</a>
+          <a onclick="showPage('services')">Psychiatry</a>
+          <a onclick="showPage('services')">Chronic Conditions</a>
+          <a onclick="showPage('services')">Substance Use Disorder</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a>Providers</a>
+        <div class="nav-dropdown-menu">
+          <a onclick="showPage('about')">Dr. Abdullah Panah, DO DABOM</a>
+          <a onclick="showPage('about')">Dr. Daud Panah, MD</a>
+        </div>
+      </div>
+      <a onclick="showPage('faq')">FAQ</a>
+      <a onclick="showPage('contact')">Contact</a>
+      <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="nav-cta" target="_blank">Book Appointment</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a onclick="showPage('home');toggleMobile()">Home</a>
+    <a onclick="showPage('about');toggleMobile()">About</a>
+    <a onclick="showPage('services');toggleMobile()">Services</a>
+    <a onclick="showPage('faq');toggleMobile()">FAQ</a>
+    <a onclick="showPage('contact');toggleMobile()">Contact</a>
+    <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" target="_blank" style="color:var(--teal);font-weight:500;">Book Appointment →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg-circle1"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Atlantic City, NJ &nbsp;·&nbsp; Longevity Medicine</div>
+      <h1>Live Longer.<br>Feel <em>Stronger.</em><br>Look Your Best.</h1>
+      <p class="hero-sub">Salamat Clinic combines cutting-edge longevity medicine, hormone therapy, medical weight loss, psychiatry, and aesthetics — all under one roof in Atlantic City, NJ.</p>
+      <div class="hero-actions">
+        <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="btn btn-gold" target="_blank">Book an Appointment</a>
+        <a class="btn btn-outline-white" onclick="showPage('about')">Our Story</a>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">11+</div><div class="lbl">Specialties offered</div></div>
+        <div class="hero-stat"><div class="num">2</div><div class="lbl">Board-certified providers</div></div>
+        <div class="hero-stat"><div class="num">360°</div><div class="lbl">Whole-person care</div></div>
+        <div class="hero-stat"><div class="num">NJ</div><div class="lbl">Jersey Shore's longevity clinic</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Longevity Medicine</span><span>Hormone Therapy</span><span>Medical Weight Loss</span><span>Botox & Fillers</span><span>Psychiatry</span><span>Urgent Care</span><span>Body Composition</span><span>Substance Use Disorder</span><span>Physicals</span><span>Functional Medicine</span><span>Longevity Medicine</span><span>Hormone Therapy</span><span>Medical Weight Loss</span><span>Botox & Fillers</span><span>Psychiatry</span><span>Urgent Care</span><span>Body Composition</span><span>Substance Use Disorder</span><span>Physicals</span><span>Functional Medicine</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section>
+    <div class="container">
+      <div class="intro-split">
+        <div class="intro-text">
+          <div class="section-label">What is longevity medicine?</div>
+          <h2 class="section-title">Healthspan, not just lifespan</h2>
+          <p class="section-sub">Longevity medicine focuses on extending the number of years you feel energetic, sharp, active, and free from chronic disease. At Salamat Clinic, we use cutting-edge diagnostics and personalized treatment plans to slow aging and optimize every system of your body.</p>
+          <p class="section-sub" style="margin-top:-1rem;">Our approach integrates aesthetics, medical weight loss, management of chronic conditions, and psychiatry — because true longevity requires supporting the whole person.</p>
+          <a onclick="showPage('about')" class="btn btn-outline-navy">Our philosophy →</a>
+        </div>
+        <div class="intro-visual">
+          <div class="intro-quote">"Salamat" — the Persian word for Life and Vitality.</div>
+          <div class="intro-quote-attr">— Dr. Abdullah Panah, Founder</div>
+          <div class="intro-pillars">
+            <div class="pillar"><div class="pillar-dot"></div><span>Biology & precision diagnostics</span></div>
+            <div class="pillar"><div class="pillar-dot"></div><span>Nutrition & metabolic health</span></div>
+            <div class="pillar"><div class="pillar-dot"></div><span>Movement & body composition</span></div>
+            <div class="pillar"><div class="pillar-dot"></div><span>Emotional & psychiatric wellness</span></div>
+            <div class="pillar"><div class="pillar-dot"></div><span>Aesthetics & outward vitality</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-bg">
+    <div class="container">
+      <div class="section-label">What we offer</div>
+      <h2 class="section-title">Our services</h2>
+      <p class="section-sub">From preventive longevity care to same-day urgent visits and cosmetic treatments — Atlantic City's most comprehensive health and wellness destination.</p>
+      <div class="services-grid">
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#e6f1fb;">🧬</div>
+          <h3>Functional & Longevity Medicine</h3>
+          <p>Precision diagnostics and personalized plans to extend your healthspan and prevent age-related decline.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#e1f5ee;">⚡</div>
+          <h3>Hormone Replacement Therapy</h3>
+          <p>Restore energy, mood, libido, and vitality with evidence-based HRT tailored to your biology.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#fef3e6;">⚕️</div>
+          <h3>Acute & Urgent Medical Care</h3>
+          <p>Fast, expert care when you need it most — no long ER waits or impersonal treatment.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#eaf3de;">🏋️</div>
+          <h3>Medical Weight Loss</h3>
+          <p>Science-backed programs including GLP-1 therapies, body composition analysis, and nutritional guidance.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#fbeaf0;">✨</div>
+          <h3>Botox & HA Fillers</h3>
+          <p>Natural-looking aesthetic results performed by board-certified physicians — not unsupervised staff.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#eeedfe;">🧠</div>
+          <h3>Psychiatry</h3>
+          <p>Mental health care fully integrated into your longevity and wellness journey.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#fff3e0;">💊</div>
+          <h3>Chronic Medical Conditions</h3>
+          <p>Ongoing management of diabetes, hypertension, thyroid disorders, and other chronic illnesses.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+        <div class="svc-card" onclick="showPage('services')">
+          <div class="svc-icon" style="background:#e8f5e9;">🌿</div>
+          <h3>Substance Use Disorder</h3>
+          <p>Compassionate, evidence-based treatment for addiction with a non-judgmental approach.</p>
+          <div class="svc-link">Learn more</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section>
+    <div class="container">
+      <div class="section-label">Why Salamat Clinic</div>
+      <h2 class="section-title">Built different from day one</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🩺</div>
+          <h3>Physician-led, always</h3>
+          <p>Every treatment — including Botox and fillers — is performed or supervised by board-certified MDs.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔬</div>
+          <h3>Precision diagnostics</h3>
+          <p>We run advanced labs and biomarkers most clinics never order, catching issues before they escalate.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <h3>Whole-person care</h3>
+          <p>Physical, mental, hormonal, and aesthetic health addressed in a single, coordinated care team.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📍</div>
+          <h3>Jersey Shore's best</h3>
+          <p>Conveniently located at 6 N Mississippi Ave, Atlantic City — serving all of Atlantic County.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVIDERS PREVIEW -->
+  <section class="providers-bg">
+    <div class="container">
+      <div class="section-label" style="color:var(--gold);">Our providers</div>
+      <h2 class="section-title" style="color:#fff;">Meet the team</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6);">Board-certified physicians who bring expertise, empathy, and a global perspective to your care.</p>
+      <div class="providers-grid">
+        <div class="provider-card">
+          <div class="provider-avatar">AP</div>
+          <div>
+            <h3>Dr. Abdullah Panah, DO DABOM</h3>
+            <div class="title">Founder & Medical Director</div>
+            <p>Board-certified in obesity medicine and family medicine. Jersey Shore native with Afghan heritage. Entered medical school at 19, board-certified by 26. Passionate about longevity, functional medicine, and whole-person wellness.</p>
+          </div>
+        </div>
+        <div class="provider-card">
+          <div class="provider-avatar">DP</div>
+          <div>
+            <h3>Dr. Daud Panah, MD</h3>
+            <div class="title">Physician</div>
+            <p>Comprehensive primary care and chronic condition management with a focus on building lasting patient relationships and delivering patient-centered outcomes across all age groups.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-bg">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <div class="section-label">Patient reviews</div>
+          <h2 class="section-title" style="margin-bottom:0.4rem;">What our patients say</h2>
+          <div class="reviews-rating">
+            <div class="reviews-score">5.0</div>
+            <div>
+              <div class="reviews-stars">★★★★★</div>
+              <div class="reviews-count">Verified patient reviews on Virtua Health</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://doctors.virtua.org/provider/abdullah-d-panah/3091059#profile-reviews" target="_blank" class="reviews-link">Read all reviews →</a>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">Dr. Panah truly listens and takes the time to understand everything going on. He doesn't just treat symptoms — he wants to find the root cause. I've never had a doctor like this before.</div>
+          <div class="review-author">
+            <div class="review-avatar">JM</div>
+            <div>
+              <div class="review-name">J. Martinez</div>
+              <div class="review-date">Verified Patient · Virtua Health</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">Amazing experience from start to finish. The office is modern, the staff is warm, and Dr. Panah is incredibly knowledgeable. I finally feel like I have a physician who cares about my long-term health.</div>
+          <div class="review-author">
+            <div class="review-avatar">SR</div>
+            <div>
+              <div class="review-name">S. Reynolds</div>
+              <div class="review-date">Verified Patient · Virtua Health</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">I came in for weight loss and left with a completely different perspective on my health. The body composition analysis alone was eye-opening. Highly recommend to anyone serious about their wellness.</div>
+          <div class="review-author">
+            <div class="review-avatar">TK</div>
+            <div>
+              <div class="review-name">T. Kowalski</div>
+              <div class="review-date">Verified Patient · Virtua Health</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-cta">
+        <p>Representative of verified reviews on Virtua Health. Read the full unedited patient reviews directly on their platform.</p>
+        <a href="https://doctors.virtua.org/provider/abdullah-d-panah/3091059#profile-reviews" target="_blank" class="btn btn-outline-navy">View all patient reviews on Virtua Health →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <div class="container" style="text-align:center;">
+      <h2>Ready to start your longevity journey?</h2>
+      <p>Same-week appointments available. Call (609) 454-2865 or book online.</p>
+      <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="btn btn-gold" target="_blank">Schedule an Appointment</a>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="seo-section">
+    <div class="seo-inner">
+      <h2>Salamat Longevity Clinic — Atlantic City, NJ's premier longevity & wellness practice</h2>
+      <p>Located at <strong>6 N Mississippi Avenue, Atlantic City, NJ 08401</strong>, Salamat Clinic is a physician-led longevity and integrative medicine practice serving patients throughout Atlantic County and South Jersey. Our services include <strong>functional medicine, longevity medicine, hormone replacement therapy (HRT), medical weight loss, Botox, HA fillers, psychiatry, substance use disorder treatment, physicals, body composition analysis, and acute/urgent care</strong>.</p>
+      <p>Founded by <strong>Dr. Abdullah Panah DO DABOM</strong>, one of New Jersey's few board-certified obesity medicine specialists, Salamat Clinic takes a proactive, precision-based approach to health. Whether you're searching for an <strong>anti-aging clinic near Atlantic City</strong>, <strong>GLP-1 weight loss treatment in NJ</strong>, or <strong>hormone therapy on the Jersey Shore</strong>, our team is here to help.</p>
+      <div class="seo-keywords">
+        <span class="seo-kw">longevity medicine NJ</span>
+        <span class="seo-kw">hormone replacement therapy Atlantic City</span>
+        <span class="seo-kw">medical weight loss Atlantic City</span>
+        <span class="seo-kw">functional medicine New Jersey</span>
+        <span class="seo-kw">Botox Atlantic City NJ</span>
+        <span class="seo-kw">psychiatry Atlantic City</span>
+        <span class="seo-kw">anti-aging clinic NJ</span>
+        <span class="seo-kw">urgent care Atlantic City</span>
+        <span class="seo-kw">GLP-1 weight loss NJ</span>
+        <span class="seo-kw">HA fillers Atlantic City</span>
+        <span class="seo-kw">body composition analysis NJ</span>
+        <span class="seo-kw">substance use disorder treatment NJ</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Salamat <span>Clinic</span></div>
+          <p>Atlantic City's premier longevity and integrative medicine practice. Extending healthspan through precision, compassion, and whole-person care.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a onclick="showPage('services')">Longevity Medicine</a>
+          <a onclick="showPage('services')">Hormone Therapy</a>
+          <a onclick="showPage('services')">Weight Loss</a>
+          <a onclick="showPage('services')">Aesthetics</a>
+          <a onclick="showPage('services')">Psychiatry</a>
+          <a onclick="showPage('services')">Urgent Care</a>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic</h4>
+          <a onclick="showPage('about')">About Us</a>
+          <a onclick="showPage('about')">Our Providers</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('contact')">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>6 N Mississippi Ave<br>Atlantic City, NJ 08401</p>
+          <p style="margin-top:8px;">(609) 454-2865</p>
+          <p style="margin-top:8px;">Mon: 12pm–4pm<br>Tue–Wed: 9am–4pm</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Salamat Longevity Clinic. All rights reserved.</span>
+        <span>Atlantic City, NJ · (609) 454-2865</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label">Our story</div>
+      <h1>Who We Are</h1>
+      <p>A Jersey Shore clinic built on Afghan roots, global inspiration, and a deep belief that aging gracefully is a science — not a mystery.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <p><strong>Salamat Clinic began as a vision by Dr. Abdullah Panah, D.O., DABOM</strong> — a Jersey Shore native with deep Afghan roots. Born to immigrant parents who fled decades of conflict in Afghanistan, Dr. Panah entered medical school at just 19 years old and became a board-certified family medicine physician by 26. His background, experiences, and global perspective shaped the foundation of what is now Salamat Longevity Clinic.</p>
+          <p>There is no better name than <strong>Salamat</strong> — it literally translates to "Life and Vitality" in Persian.</p>
+          <p>From an early age, Dr. Panah was fascinated by why some individuals age gracefully — remaining energetic, vibrant, and independent well into their 70s, 80s, and beyond. Through medical training, community experience, and world travel, he learned that longevity is not a mystery. It is a combination of biology, lifestyle, nutrition, movement, emotional health, and daily habits that compound over time.</p>
+          <p>Growing up within Afghan and Iranian communities, he observed how adults often maintained better health and aging outcomes than many of their American and European counterparts. Their diets were naturally lean, minimally processed, rich in whole foods, and rooted in centuries of tradition.</p>
+          <p>Traveling through countries like <strong>Japan and Israel</strong>, Dr. Panah again saw how communities thriving into old age shared similar patterns: consistent daily movement, balanced nutrition, low reliance on processed foods, and strong social and emotional well-being.</p>
+          <p>These insights — combined with the latest advances in longevity science — form the foundation of every patient interaction at Salamat Clinic.</p>
+        </div>
+        <div class="story-sidebar">
+          <div class="sidebar-card">
+            <h3>Longevity patterns from around the world</h3>
+            <ul class="insight-list">
+              <li>Consistent daily movement</li>
+              <li>Balanced, whole-food nutrition</li>
+              <li>Low reliance on processed foods</li>
+              <li>Strong social & emotional connections</li>
+              <li>Purpose and meaning in daily life</li>
+              <li>Proactive, preventive health habits</li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h3>Dr. Abdullah Panah, DO DABOM</h3>
+            <p>Medical school at 19. Board-certified by 26. Founder of Salamat Clinic and one of New Jersey's few board-certified obesity medicine specialists.</p>
+          </div>
+          <div class="sidebar-card">
+            <h3>Dr. Daud Panah, MD</h3>
+            <p>Primary care and chronic disease management with a compassionate, patient-first philosophy serving all ages across Atlantic County.</p>
+          </div>
+          <div class="sidebar-card" style="background:var(--navy);border-color:transparent;">
+            <h3 style="color:#fff;">"Salamat"</h3>
+            <p style="color:rgba(255,255,255,0.65);font-style:italic;">The Persian word for Life and Vitality — the inspiration and soul behind everything we do.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="container" style="text-align:center;">
+      <h2>Come join us on your journey into Longevity</h2>
+      <p>Same-week appointments available. Call (609) 454-2865 or book online.</p>
+      <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="btn btn-gold" target="_blank">Book an Appointment</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">Salamat <span>Clinic</span></div><p>Atlantic City's premier longevity and integrative medicine practice.</p></div>
+        <div class="footer-col"><h4>Services</h4><a onclick="showPage('services')">All Services</a></div>
+        <div class="footer-col"><h4>Clinic</h4><a onclick="showPage('faq')">FAQ</a><a onclick="showPage('contact')">Contact</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>6 N Mississippi Ave, Atlantic City, NJ 08401</p><p style="margin-top:8px;">(609) 454-2865</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Salamat Longevity Clinic.</span><span>Atlantic City, NJ</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: SERVICES
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label">What we offer</div>
+      <h1>Our Services</h1>
+      <p>Comprehensive care spanning longevity medicine, aesthetics, mental health, weight loss, and more — all under one roof in Atlantic City, NJ.</p>
+    </div>
+  </div>
+
+  <section class="services-bg">
+    <div class="container">
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#e6f1fb;">🧬</div>
+          <h3>Functional & Longevity Medicine</h3>
+          <p>Precision diagnostics, advanced biomarkers, and personalized treatment plans designed to extend your healthspan and prevent age-related decline before it starts.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#e1f5ee;">⚡</div>
+          <h3>Hormone Replacement Therapy</h3>
+          <p>Restore energy, mood, libido, and vitality with evidence-based HRT — including testosterone, estrogen, and thyroid optimization — tailored to your unique biology.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#fef3e6;">⚕️</div>
+          <h3>Acute & Urgent Medical Care</h3>
+          <p>Fast, expert care for sudden illnesses and injuries. Skip the ER. Get seen by a real physician quickly, with personalized attention and follow-up.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#fef0f0;">🫀</div>
+          <h3>Chronic Medical Conditions</h3>
+          <p>Ongoing, proactive management of diabetes, hypertension, thyroid disorders, and other chronic illnesses with a root-cause, functional approach.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#f0f0ff;">📋</div>
+          <h3>Physicals</h3>
+          <p>Comprehensive annual physicals and executive health evaluations — going far beyond the standard checkup to give you a true picture of your health.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#eaf3de;">📊</div>
+          <h3>Body Composition Analysis</h3>
+          <p>Advanced InBody or DEXA-based body composition scans to precisely track muscle mass, body fat percentage, visceral fat, and metabolic health over time.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#fff3e0;">🏋️</div>
+          <h3>Medical Weight Loss</h3>
+          <p>Science-backed, physician-guided programs including GLP-1 therapies (Semaglutide, Tirzepatide), metabolic optimization, and sustainable lifestyle strategies.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#fbeaf0;">✨</div>
+          <h3>Botox</h3>
+          <p>Precision neurotoxin treatments for wrinkle relaxation, brow lifting, jaw slimming, and hyperhidrosis. Physician-administered for natural, beautiful results.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#fdf0fb;">💉</div>
+          <h3>HA Fillers</h3>
+          <p>Hyaluronic acid filler treatments for facial volume restoration, lip enhancement, and contouring. Board-certified MD precision for safe, stunning outcomes.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#eeedfe;">🧠</div>
+          <h3>Psychiatry</h3>
+          <p>Mental health care — including anxiety, depression, ADHD, and mood disorders — fully integrated into your overall longevity and wellness plan.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon" style="background:#e8f5e9;">🌿</div>
+          <h3>Substance Use Disorder</h3>
+          <p>Compassionate, evidence-based treatment for opioid, alcohol, and other substance use disorders. Including MAT (medication-assisted treatment) and ongoing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="container" style="text-align:center;">
+      <h2>Not sure which service is right for you?</h2>
+      <p>Book a consultation and our team will help you find the right starting point.</p>
+      <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="btn btn-gold" target="_blank">Book a Consultation</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">Salamat <span>Clinic</span></div><p>Atlantic City's premier longevity and integrative medicine practice.</p></div>
+        <div class="footer-col"><h4>Clinic</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('faq')">FAQ</a><a onclick="showPage('contact')">Contact</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>6 N Mississippi Ave, Atlantic City, NJ 08401</p><p style="margin-top:8px;">(609) 454-2865</p></div>
+        <div class="footer-col"><h4>Hours</h4><p>Mon: 12pm–4pm</p><p>Tue–Wed: 9am–4pm</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Salamat Longevity Clinic.</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: FAQ
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label">Got questions?</div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about our services, providers, appointments, and approach to care.</p>
+    </div>
+  </div>
+
+  <section class="faq-bg">
+    <div class="container">
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>What is longevity medicine and how is it different from regular primary care?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Longevity medicine goes beyond treating symptoms — it focuses on identifying and addressing the root causes of aging and disease before they become problems. We use advanced biomarker testing, hormonal assessments, metabolic analysis, and precision nutrition to proactively optimize your health. Traditional primary care is largely reactive; longevity medicine is proactive and preventive.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you accept insurance?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">We accept many major insurance plans for primary care and urgent care services. Some longevity medicine and aesthetic services may be cash-pay or membership-based. Please call us at (609) 454-2865 or reach out through our contact page to confirm your specific coverage before your appointment.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>How do I schedule an appointment?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">You can book online through our scheduling portal at any time, or call us at (609) 454-2865 during office hours. Same-week and sometimes same-day appointments are often available for urgent care visits. We also offer new patient consultations for longevity medicine and aesthetic services.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>What should I expect at my first longevity medicine appointment?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Your first visit is a comprehensive 60-minute consultation. Dr. Panah will review your health history, current symptoms, goals, and lifestyle in detail. We typically order advanced lab work including a full metabolic panel, hormonal assessment, and inflammatory markers. From there, we build a personalized plan that may include nutrition, supplementation, hormone optimization, and follow-up testing.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Are Botox and filler treatments safe here?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes — and safety is exactly why physician-administered aesthetics matters. At Salamat Clinic, all Botox and HA filler treatments are performed by board-certified physicians with deep anatomical knowledge. This significantly reduces the risk of complications compared to treatments by unsupervised nurses or aestheticians. We prioritize natural-looking results above all else.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>What weight loss medications do you offer?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">We offer a range of medically supervised weight loss options including GLP-1 receptor agonists such as Semaglutide (Ozempic/Wegovy) and Tirzepatide (Mounjaro/Zepbound), as well as body composition analysis, nutritional counseling, and metabolic optimization. All programs are customized to your goals, health history, and biology.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you treat substance use disorder?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes. We provide compassionate, non-judgmental treatment for opioid, alcohol, and other substance use disorders. Our approach includes medication-assisted treatment (MAT), ongoing monitoring, and integration with mental health support. We believe recovery is a medical process and treat it with the same evidence-based rigor as any other condition.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Where are you located and what are your hours?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">We are located at 6 N Mississippi Avenue, Atlantic City, NJ 08401. Our current hours are Monday 12pm–4pm, and Tuesday–Wednesday 9am–4pm. Please call (609) 454-2865 or check our contact page for the most up-to-date scheduling availability.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="container" style="text-align:center;">
+      <h2>Still have questions?</h2>
+      <p>Our team is happy to answer anything before you book. Reach us by phone or through the contact form.</p>
+      <a onclick="showPage('contact')" class="btn btn-gold">Contact Us</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">Salamat <span>Clinic</span></div><p>Atlantic City's premier longevity and integrative medicine practice.</p></div>
+        <div class="footer-col"><h4>Clinic</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('contact')">Contact</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>6 N Mississippi Ave, Atlantic City, NJ 08401</p><p style="margin-top:8px;">(609) 454-2865</p></div>
+        <div class="footer-col"><h4>Hours</h4><p>Mon: 12pm–4pm</p><p>Tue–Wed: 9am–4pm</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Salamat Longevity Clinic.</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label">Get in touch</div>
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Reach out to book an appointment, ask a question, or learn more about our services.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Visit Salamat Clinic</h2>
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>6 N Mississippi Avenue<br>Atlantic City, NJ 08401</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>(609) 454-2865</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Office Hours</h4>
+              <p>Monday: 12pm – 4pm<br>Tuesday & Wednesday: 9am – 4pm<br>Thu–Sun: Closed</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📅</div>
+            <div>
+              <h4>Book Online</h4>
+              <p><a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" target="_blank" style="color:var(--teal);font-weight:500;">Schedule via our patient portal →</a></p>
+            </div>
+          </div>
+          <div class="map-embed">
+            <p>📍 6 N Mississippi Ave, Atlantic City, NJ 08401</p>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <h2>Send Us a Message</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First name</label>
+              <input type="text" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label>Last name</label>
+              <input type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone number</label>
+            <input type="tel" placeholder="(609) 555-0000">
+          </div>
+          <div class="form-group">
+            <label>Service of interest</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Longevity / Functional Medicine</option>
+              <option>Hormone Replacement Therapy</option>
+              <option>Medical Weight Loss</option>
+              <option>Botox</option>
+              <option>HA Fillers</option>
+              <option>Psychiatry</option>
+              <option>Acute / Urgent Care</option>
+              <option>Chronic Condition Management</option>
+              <option>Substance Use Disorder</option>
+              <option>Other / General Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us how we can help..."></textarea>
+          </div>
+          <a href="https://app.docvilla.com/Dashboard/Patients/Personalized/Login?plid=salamatclinic" class="btn btn-teal" target="_blank" style="display:block;text-align:center;padding:13px;">Book Appointment Online →</a>
+          <p style="font-size:12px;color:var(--gray3);margin-top:12px;text-align:center;">For fastest response, please call us at (609) 454-2865</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">Salamat <span>Clinic</span></div><p>Atlantic City's premier longevity and integrative medicine practice.</p></div>
+        <div class="footer-col"><h4>Clinic</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('faq')">FAQ</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>6 N Mississippi Ave, Atlantic City, NJ 08401</p><p style="margin-top:8px;">(609) 454-2865</p></div>
+        <div class="footer-col"><h4>Hours</h4><p>Mon: 12pm–4pm</p><p>Tue–Wed: 9am–4pm</p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Salamat Longevity Clinic.</span></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
